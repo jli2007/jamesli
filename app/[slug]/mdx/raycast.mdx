@@ -1,0 +1,74 @@
+<section className="bg-black p-1 rounded-2xl shadow-lg max-w-7xl mx-auto space-y-6">
+  <header className="space-y-2">
+    <h4 className='text-lightBeige'>
+    ~3 min read
+
+    tldr; raycast was the first app i got on my first mac (still use it every day since!) so when raycast mcp launched i went through the tool list. claude code using my quicklinks, snippets and notes is really cool. the one thing i'd change: read-only doesn't mean safe when it's my clipboard.
+    </h4>
+  </header>
+
+  <article className="prose prose-invert prose-sm max-w-none text-lighterBeige font-inter font-light">
+    <h5 className="mt-10">
+      note: i'm on raycast v1 but i'm not in a position to update my mac right now :( so i couldn't run the mcp. i saw the launch and read the docs, so this is from that plus how i use raycast every day. made assumptions when unsure & left open questions at the end. i promise i'll try everything out once i update :)
+    </h5>
+
+    <h5 className="mt-10">
+      <span className="text-xl font-playfair">how i use raycast</span>
+
+    hotkeys, shortcuts, aliases, the notepad, it just makes general tasks so much easier, muscle memory at this point!
+
+      <ul>
+        <li><span className="text-lightBeige/95 font-normal">clipboard history.</span> set to ⌥ h, genuinely life changing \#1 on my wrapped</li>
+        <li><span className="text-lightBeige/95 font-normal">favorites.</span> kill process, search snippets, search quicklinks</li>
+        <li><span className="text-lightBeige/95 font-normal">quicklinks and aliases.</span> for the folders and settings (downloads is life saver)</li>
+        <li><span className="text-lightBeige/95 font-normal">notes.</span> the quick notepad for anything i need to jot down mid task</li>
+      </ul>
+
+      <div className="my-10! not-prose">
+        <video controls playsInline preload="metadata" className="w-full rounded">
+          <source src="/notes/raycast/setup.mp4" type="video/mp4" />
+          your browser does not support the video tag.
+        </video>
+      </div>
+    </h5>
+
+    <h5 className="mt-10">
+      <span className="text-xl font-playfair">what i think is cool</span>
+
+      <ul>
+        <li><span className="text-lightBeige/95 font-normal">my setup becomes context.</span> i've built up quicklinks, snippets and aliases for years. so "open my downloads" or "paste my intro snippet" would already feel integrated with my workflow, without me explaining where anything is.</li>
+        <li><span className="text-lightBeige/95 font-normal">raycast first.</span> something i'd try: a claude skill that defaults to raycast first, since it already knows my apps, files and snippets, instead of claude searching around for scattered context.</li>
+        <li><span className="text-lightBeige/95 font-normal">approval is consistent.</span> when raycast ai calls tools, it runs read-only ones and asks about the rest. when another app calls raycast, that app decides. whoever runs the agent asks, that makes sense to me.</li>
+      </ul>
+    </h5>
+
+    <h5 className="mt-10">
+      <span className="text-xl font-playfair">some edge cases</span>
+
+      "read-only" is the signal apps use to decide whether to ask humans, but for raycast the riskiest thing is seeing data it's not supposed to see (as opposed to actually changing data). if my clipboard has passwords/api keys in it, and i have personal contacts/calendar entries, agents accessing this info and saving it in context is bad!!
+
+      i love edge cases, so here are a few i thought of (assumptions, since i couldn't run it):
+
+      <ul>
+        <li><span className="text-lightBeige/95 font-normal">reading isn't harmless if something can send.</span> a clipboard read never asks. pair it with anything that sends (the browser, another mcp) and a key can leave my mac without any step looking risky. so once the agent has read something sensitive, i'd make it ask before sending anything out.</li>
+        <li><span className="text-lightBeige/95 font-normal">not all my data is written by me.</span> calendar invites and shared notes come from other people, and reading them never asks, so their text can steer the agent. i'd mark that output as untrusted, the same as a web page.</li>
+        <li><span className="text-lightBeige/95 font-normal">the agent shouldn't be able to give itself more access.</span> settings is an extension too. if it can touch the mcp or sharing settings, an agent could widen its own scope. i'd keep those off limits. (side note: this reminds me of evals at mercor, if there's a shortcut to the goal, agents tend to find it.)</li>
+        <li><span className="text-lightBeige/95 font-normal">too many prompts is its own problem.</span> every fix above adds an "ask me". if every clipboard read or send needs a round trip, as a user, i'd just start hitting approve without reading, which is worse than no prompt.</li>
+      </ul>
+    </h5>
+
+    <h5 className="mt-10">
+      <span className="text-xl font-playfair">open questions</span>
+
+      <ul>
+        <li>as agents run longer on their own, do you see raycast moving toward fewer humans in the loop, or will it always be intentional, human and software working together?</li>
+        <li>how far back can a connected app search my clipboard history? if it's long, does the agent have to paginate, and how does it know when to stop? (agents paginating badly was a real problem at aleph)</li>
+        <li>does automations being off by default mean raycast already treats some extensions as riskier than others?</li>
+        <li>"whoever runs the agent asks" only works if someone's there. in a background run, does a sensitive tool just run?</li>
+        <li>applications can now uninstall apps. is that marked destructive, or could it run without asking?</li>
+      </ul>
+    </h5>
+
+    big fan of raycast, would love to work on this :)
+  </article>
+</section>

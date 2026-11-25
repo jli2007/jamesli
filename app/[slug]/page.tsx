@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PAGE_META, SLUGS, isSlug } from "./meta";
+import { PAGE_META, SLUGS, isSlug, type PageMeta } from "./meta";
 import SlugClient from "./SlugClient";
 
 export function generateStaticParams() {
@@ -15,13 +15,15 @@ export async function generateMetadata({
   const { slug } = await params;
   if (!isSlug(slug)) return {};
 
-  const { title, description } = PAGE_META[slug];
+  const meta: PageMeta = PAGE_META[slug];
+  const { title, description } = meta;
   const url = `https://jame.li/${slug}`;
 
   return {
     title,
     description,
     alternates: { canonical: `/${slug}` },
+    ...(meta.noindex && { robots: { index: false, follow: false } }),
     openGraph: {
       title: `${title} · james li`,
       description,

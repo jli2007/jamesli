@@ -18,6 +18,7 @@ export const ENTRIES: Entry[] = [
   { title: "terrasse du café le soir, 1888, vincent van gogh", image: "/notes/works/terrasse.png" },
   { title: "plain of jars, laos", image: "/notes/works/jars.png" },
   { title: "mont-saint-michel, france", image: "/notes/works/mont.png" },
+  { title: "white bone alley, russia", image: "/notes/works/bone.png" },
   { title: "sword of goujian, ~470 bce, china", image: "/notes/works/goujian.png" },
   { title: "the door to hell, darvaza crater, turkmenistan", image: "/notes/works/darvaza.png" },
 ];

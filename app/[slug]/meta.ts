@@ -4,6 +4,8 @@ export type PageMeta = {
   title: string;
   description: string;
   hidden?: true;
+  // company writeups: noindex + kept out of the sitemap
+  noindex?: true;
 };
 
 export const PAGE_META = {
@@ -53,14 +55,32 @@ export const PAGE_META = {
   linear: {
     title: "linear",
     description: "linear mcp writeup",
+    noindex: true,
   },
   vercel: {
     title: "vercel",
     description: "vercel ai sdk writeup",
+    noindex: true,
   },
   doordash: {
     title: "doordash",
     description: "doordash cli writeup",
+    noindex: true,
+  },
+  fal: {
+    title: "fal",
+    description: "fal mcp writeup",
+    noindex: true,
+  },
+  natural: {
+    title: "natural",
+    description: "natural writeup",
+    noindex: true,
+  },
+  raycast: {
+    title: "raycast",
+    description: "raycast writeup",
+    noindex: true,
   },
 
   // hidden, reacheable but kept out of the sitemap
@@ -101,7 +121,7 @@ export type Slug = keyof typeof PAGE_META;
 export const SLUGS = Object.keys(PAGE_META) as Slug[];
 
 export const PUBLIC_SLUGS = SLUGS.filter(
-  (slug) => !("hidden" in PAGE_META[slug]),
+  (slug) => !("hidden" in PAGE_META[slug]) && !("noindex" in PAGE_META[slug]),
 );
 
 export const isSlug = (value: string): value is Slug =>

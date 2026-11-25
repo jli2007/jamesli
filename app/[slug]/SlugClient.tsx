@@ -18,6 +18,9 @@ import Creative from "./mdx/creative.mdx";
 import Linear from "./mdx/linear.mdx";
 import Vercel from "./mdx/vercel.mdx";
 import Doordash from "./mdx/doordash.mdx";
+import Fal from "./mdx/fal.mdx";
+import Natural from "./mdx/natural.mdx";
+import Raycast from "./mdx/raycast.mdx";
 import Aifs from "./mdx/aifs.mdx";
 import Footy from "./mdx/footy.mdx";
 import Freedom from "./mdx/freedom.mdx";
@@ -34,6 +37,9 @@ const MDX_MAP: Record<Slug, React.ComponentType> = {
   linear: Linear,
   vercel: Vercel,
   doordash: Doordash,
+  fal: Fal,
+  natural: Natural,
+  raycast: Raycast,
   aifs: Aifs,
   footy: Footy,
   freedom: Freedom,
