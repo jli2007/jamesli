@@ -13,7 +13,7 @@ export const showcaseWork: WorkType[] = [
     name: "aleph",
     href: "https://www.getaleph.com/platform/ai/agent",
     banner: "/work/banners/aleph.png",
-    desc: "engineering for ai native fp&a platform",
+    desc: "first engineering intern for fp&a platform",
     glowColors:
       "drop-shadow(0 0 28px rgba(255, 255, 255, 0.05)) drop-shadow(0 0 56px rgba(255, 255, 255, 0.035)) drop-shadow(0 0 84px rgba(255, 255, 255, 0.02))",
   },

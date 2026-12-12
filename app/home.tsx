@@ -9,9 +9,9 @@ import { FaGithub, FaXTwitter, FaSpotify } from "react-icons/fa6";
 import uw from "./assets/uw.png";
 import mercor from "./assets/mercor_.png";
 import aleph from "./assets/aleph_.png";
-import lakesLogo from "./assets/lakes.png";
 import mercorLogo from "./assets/mercor.png";
 import alephLogo from "./assets/aleph.png";
+import mastraLogo from "./assets/mastra.png";
 import fu from "./assets/fu.png"
 
 export default function Home({ recent }: { recent?: Track }) {
@@ -104,6 +104,34 @@ export default function Home({ recent }: { recent?: Track }) {
                       >
                         <div className="relative z-20 flex items-center gap-3 p-3">
                           <Image
+                            src={mastraLogo}
+                            width={56}
+                            height={56}
+                            alt="mastra-logo"
+                            className="w-14 h-14 rounded-lg ring-1 ring-darkBeige3/20"
+                          />
+                          <div>
+                            <p className="font-semibold text-darkBeige3 lg:text-base md:text-lg text-base">
+                              mastra
+                            </p>
+                            <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
+                              software engineer, research
+                            </p>
+                          </div>
+                        </div>
+                        <div className="absolute inset-0 opacity-0 transition-opacity duration-900 ease-in-out group-hover:opacity-100">
+                          <div className="absolute inset-0 bg-linear-to-r from-midBeige1 via-midBeige1/80 to-transparent z-10" />
+                        </div>
+                      </a>
+
+                      <a
+                        href="https://www.getaleph.com/platform/ai/mcp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block w-full overflow-hidden rounded-xl border border-transparent hover:border-darkBeige3/10 bg-midBeige1/60 backdrop-blur-sm transition-all duration-500 cursor-pointer -mt-5 lg:mt-0"
+                      >
+                        <div className="relative z-20 flex items-center gap-3 p-3">
+                          <Image
                             src={alephLogo}
                             width={56}
                             height={56}
@@ -143,33 +171,6 @@ export default function Home({ recent }: { recent?: Track }) {
                             </p>
                             <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
                               software engineer, agents
-                            </p>
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 opacity-0 transition-opacity duration-900 ease-in-out group-hover:opacity-100">
-                          <div className="absolute inset-0 bg-linear-to-r from-midBeige1 via-midBeige1/80 to-transparent z-10" />
-                        </div>
-                      </a>
-
-                      <a
-                        href="https://www.weblakes.com/"
-                        target="_blank"
-                        className="group relative block w-full overflow-hidden rounded-xl border border-transparent hover:border-darkBeige3/10 bg-midBeige1/60 backdrop-blur-sm transition-all duration-500 cursor-pointer"
-                      >
-                        <div className="relative z-20 flex items-center gap-3 p-3">
-                          <Image
-                            src={lakesLogo}
-                            width={56}
-                            height={56}
-                            alt="lakes-logo"
-                            className="w-14 h-14 rounded-lg ring-1 ring-darkBeige3/20"
-                          />
-                          <div>
-                            <p className="font-semibold text-darkBeige3 lg:text-base md:text-lg text-base">
-                              lakes software
-                            </p>
-                            <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
-                              software engineer, tooling
                             </p>
                           </div>
                         </div>
@@ -282,7 +283,7 @@ export default function Home({ recent }: { recent?: Track }) {
                         <li className="flex items-baseline gap-x-1">
                           <span className="shrink-0">-</span>
                           <span className="flex items-center gap-x-1 gap-y-2 flex-wrap">
-                            built rl eval infrastructure at
+                            worked on agents, ci, tasks, at
                             <Image
                               src={mercor}
                               width={20}

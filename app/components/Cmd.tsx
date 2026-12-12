@@ -193,7 +193,7 @@ export default function CommandPalette() {
                 }
               }}
             >
-              <div className={`px-5 py-6 border-b flex items-center gap-3 ${
+              <div className={`px-6 py-6 border-b flex items-center gap-3 ${
                 isHome ? "border-stone-700" : "border-neutral-700"
               }`}>
                 <img src="/jsl.png" alt="jsl" className="w-7 rounded-sm" />
@@ -206,7 +206,7 @@ export default function CommandPalette() {
                 </div>
               </div>
 
-              <div className={`flex items-center border-b px-4 py-4 ${
+              <div className={`flex items-center border-b px-6 py-4 ${
                 isHome ? "border-stone-700" : "border-neutral-700"
               }`}>
                 <IoSearchOutline className={`h-4 w-4 ${isHome ? "text-midBeige2/90" : "text-neutral-400"}`} />
@@ -226,7 +226,7 @@ export default function CommandPalette() {
                   no results found.
                 </Command.Empty>
 
-                <Command.Group heading="links" className={`px-2 ${isHome ? "text-lightBeige" : "text-white"}`}>
+                <Command.Group heading="links" className={`[&_[cmdk-group-heading]]:px-3 ${isHome ? "text-lightBeige" : "text-white"}`}>
                   <Command.Item
                     value="home jame page"
                     onSelect={() => {
@@ -286,7 +286,7 @@ export default function CommandPalette() {
                   </Command.Item>
                 </Command.Group>
 
-	                <Command.Group heading="work" className={`px-2 mt-2 ${isHome ? "text-lightBeige" : "text-white"}`}>
+	                <Command.Group heading="work" className={`[&_[cmdk-group-heading]]:px-3 mt-2 ${isHome ? "text-lightBeige" : "text-white"}`}>
                     <Command.Item
 	                    value="aleph"
                       keywords={["work", "mcp", "tool"]}
@@ -309,7 +309,8 @@ export default function CommandPalette() {
                         WebkitMaskPosition: 'center',
                       }}
                     />
-	                    <span className="flex-1">aleph // mcp tool suite</span>
+	                    <span className="shrink-0">aleph</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">mcp tool suite</span>
 	                  </Command.Item>
 
 	                  <Command.Item
@@ -337,7 +338,8 @@ export default function CommandPalette() {
                         WebkitMaskPosition: 'center',
                       }}
                     />
-	                    <span className="flex-1">arcki // 3d architectural playground</span>
+	                    <span className="shrink-0">arcki</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">3d playground</span>
 	                  </Command.Item>
 
 	                  <Command.Item
@@ -365,7 +367,8 @@ export default function CommandPalette() {
                         WebkitMaskPosition: 'center',
                       }}
                     />
-                    <span className="flex-1">flowboard // cursor for animators</span>
+                    <span className="shrink-0">flowboard</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">cursor for video</span>
                   </Command.Item>
 
                   <Command.Item
@@ -380,7 +383,8 @@ export default function CommandPalette() {
                     className={itemClass}
                   >
                     <IoBulbOutline className="h-4 w-4" />
-                    <span className="flex-1">trivialguessr // geoguessr for trivia</span>
+                    <span className="shrink-0">trivialguessr</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">geoguessr for trivia</span>
                   </Command.Item>
 
                   <Command.Item
@@ -395,7 +399,8 @@ export default function CommandPalette() {
                     className={itemClass}
                   >
                     <IoLeafOutline className="h-4 w-4" />
-                    <span className="flex-1">phuture // wildlife pokemon-go</span>
+                    <span className="shrink-0">phuture</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">wildlife pokemon-go</span>
                   </Command.Item>
 
                   <Command.Item
@@ -410,7 +415,8 @@ export default function CommandPalette() {
                     className={itemClass}
                   >
                     <IoHardwareChipOutline className="h-4 w-4" />
-                    <span className="flex-1">guideline // augmented reality breadboarding</span>
+                    <span className="shrink-0">guideline</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">ar breadboarding</span>
                   </Command.Item>
 
                   <Command.Item
@@ -436,7 +442,8 @@ export default function CommandPalette() {
                         WebkitMaskRepeat: 'no-repeat',
                       }}
                     />
-                    <span className="flex-1">neodev // co-founded programming league</span>
+                    <span className="shrink-0">neodev</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">programming league</span>
                   </Command.Item>
                 </Command.Group>
               </Command.List>
