@@ -211,7 +211,7 @@ export default function CommandPalette() {
               }`}>
                 <IoSearchOutline className={`h-4 w-4 ${isHome ? "text-midBeige2/90" : "text-neutral-400"}`} />
                 <Command.Input
-                  placeholder="search for topics ..."
+                  placeholder="search ..."
                   className={`flex-1 w-full bg-transparent px-3 text-sm focus:outline-none ${
                     isHome
                       ? "text-lightBeige placeholder:text-midBeige3"
