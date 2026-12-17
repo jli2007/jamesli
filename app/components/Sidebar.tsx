@@ -8,14 +8,9 @@ import LinkSlider from "./Link";
 import Link from "next/link";
 import Image from "next/image";
 
-const NO_GLOW = "drop-shadow(0 0 0 transparent)";
-
 const fading = new WeakSet<HTMLVideoElement>();
 
-function setCardState(link: HTMLElement, hovered: boolean, glow: string) {
-  const imageDiv = link.querySelector(".glow-target") as HTMLElement | null;
-  if (imageDiv) imageDiv.style.filter = hovered ? glow : NO_GLOW;
-
+function setCardState(link: HTMLElement, hovered: boolean) {
   const video = link.querySelector("video");
   if (video) {
     const target = hovered ? "1" : "0";
@@ -65,7 +60,7 @@ export default function Sidebar() {
             {section.title}
           </h1>
           {section.type === "project" && (
-            <div className="flex flex-col gap-10">
+            <div className="isolate flex flex-col gap-10">
               {section.items.map((project: any, index: number) => (
                 <Link
                   key={index}
@@ -78,28 +73,30 @@ export default function Sidebar() {
                   onMouseEnter={(e) => {
                     const video = e.currentTarget.querySelector("video");
                     if (video && fading.has(video)) return;
-                    setCardState(
-                      e.currentTarget,
-                      true,
-                      project.glowColors
-                    );
+                    setCardState(e.currentTarget, true);
                   }}
                   onMouseLeave={(e) => {
                     const video = e.currentTarget.querySelector("video");
                     if (video && fading.has(video)) return;
-                    setCardState(
-                      e.currentTarget,
-                      false,
-                      project.glowColors
-                    );
+                    setCardState(e.currentTarget, false);
                   }}
                 >
-                  <div
-                    className="glow-target relative w-full lg:h-60 md:h-100 h-50 rounded-xl overflow-hidden transition-all duration-700"
-                    style={{
-                      filter: "drop-shadow(0 0 0 transparent)",
-                    }}
-                  >
+                  {/* a blurred copy of the banner (glow), fades in behind it on hover */}
+                  <Image
+                    src={
+                      project.banner.endsWith(".mp4")
+                        ? project.banner
+                            .replace("/banners/", "/banners/posters/")
+                            .replace(/\.mp4$/, ".jpg")
+                        : project.banner
+                    }
+                    alt=""
+                    aria-hidden
+                    fill
+                    sizes="160px"
+                    className={`glow -z-10 object-cover opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-50 ${project.glow ?? "blur-[32px] brightness-60 contrast-[1.7] saturate-200"}`}
+                  />
+                  <div className="relative w-full lg:h-60 md:h-100 h-50 rounded-xl overflow-hidden">
                     {project.banner.endsWith(".mp4") ? (
                       <>
                         <img
@@ -126,11 +123,7 @@ export default function Sidebar() {
                             if (isMobile) return;
                             const link = v.closest("a");
                             if (link) {
-                              setCardState(
-                                link as HTMLElement,
-                                link.matches(":hover"),
-                                project.glowColors
-                              );
+                              setCardState(link as HTMLElement, link.matches(":hover"));
                             }
                           }}
                           className="absolute inset-0 w-full h-full object-cover brightness-85 group-hover:brightness-90 transition-opacity duration-1000 ease-in-out"
@@ -184,7 +177,7 @@ export default function Sidebar() {
       ))}
 
       <footer className="pt-4 md:pb-0 pb-2 border-t border-white/20 lg:text-xs md:text-sm text-xs text-white/70 flex flex-row items-center justify-end">
-        last updated 11/2026
+        last updated 12/2026
       </footer>
     </div>
   );

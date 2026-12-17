@@ -174,7 +174,7 @@ export default function Home({
                               mastra
                             </p>
                             <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
-                              software engineer, research
+                              research engineer, harness
                             </p>
                           </div>
                         </div>
@@ -366,7 +366,7 @@ export default function Home({
                       </div>
 
                       <div className="flex items-center flex-wrap gap-2 min-h-7.5 lg:min-h-[2.15em]">
-                        <span>todays place</span>
+                        <span>place of the day</span>
                         <a
                           href={pin.url}
                           target="_blank"
