@@ -16,7 +16,7 @@ export const PAGE_META = {
   },
   flowboard: {
     title: "flowboard",
-    description: "cursor for animators, 150+ github stars, 1000+ users",
+    description: "cursor for animators, 150+ github stars",
   },
   phuture: {
     title: "phuture",
@@ -42,11 +42,11 @@ export const PAGE_META = {
   },
   works: {
     title: "great works",
-    description: "books, art, places, and music that i think are great",
+    description: "books, art, places & music i like",
   },
   freedom: {
     title: "a tribute to freedom",
-    description: "a boy in nature",
+    description: "the forest",
   },
   creative: {
     title: "prototyping",
@@ -55,11 +55,6 @@ export const PAGE_META = {
   linear: {
     title: "linear",
     description: "linear mcp writeup",
-    noindex: true,
-  },
-  vercel: {
-    title: "vercel",
-    description: "vercel ai sdk writeup",
     noindex: true,
   },
   doordash: {
@@ -102,11 +97,6 @@ export const PAGE_META = {
   sf: {
     title: "sf",
     description: "going to sf > going to class",
-    hidden: true,
-  },
-  uwreflection: {
-    title: "uw reflection",
-    description: "uw cs 1a reflection",
     hidden: true,
   },
   tools: {

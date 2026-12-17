@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'i.scdn.co',
       },
+      {
+        protocol: 'https',
+        hostname: 'pub-d4bc71d574564e3ab183dcd4c7c087fd.r2.dev',
+      },
     ],
   },
   async headers() {

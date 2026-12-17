@@ -1,22 +1,81 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Track } from "./types/types";
 import useModifierKey from "./components/ModifierKey";
 import { isMobile } from "react-device-detect";
 import { GrLinkedin } from "react-icons/gr";
 import { FaGithub, FaXTwitter, FaSpotify } from "react-icons/fa6";
+import { FiCopy } from "react-icons/fi";
 import uw from "./assets/uw.png";
-import mercor from "./assets/mercor_.png";
-import aleph from "./assets/aleph_.png";
-import lakesLogo from "./assets/lakes.png";
 import mercorLogo from "./assets/mercor.png";
 import alephLogo from "./assets/aleph.png";
+import mastraLogo from "./assets/mastra.png";
 import fu from "./assets/fu.png"
 
-export default function Home({ recent }: { recent?: Track }) {
+// years since march 1 2007
+const age = () =>
+  ((Date.now() - Date.UTC(2007, 2, 1, 8)) / 31556952000).toFixed(10);
+
+function Age() {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    let frame: number;
+    const tick = () => {
+      if (ref.current) ref.current.textContent = age();
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <span
+      ref={ref}
+      className="font-mono tabular-nums text-xs"
+      suppressHydrationWarning
+    >
+      {age()}
+    </span>
+  );
+}
+
+export type Pin = { lat: number; lng: number; image: string; url: string };
+
+// fallback if the places api fails
+const DEFAULT_PIN: Pin = {
+  lat: 38.1709568,
+  lng: 73.9668836,
+  image:
+    "https://pub-d4bc71d574564e3ab183dcd4c7c087fd.r2.dev/tajikistan/69681e80-7b61-49b4-9a81-ef0974ea1486.webp",
+  url: "https://places.jame.li/fdc3070c",
+};
+
+// \u00a0: html collapses normal spaces
+const formatCoord = ({ lat, lng }: Pin) =>
+  `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? "n" : "s"}\u00a0\u00a0\u00a0${Math.abs(lng).toFixed(4)}° ${lng >= 0 ? "e" : "w"}`;
+
+export default function Home({
+  recent,
+  place,
+}: {
+  recent?: Track;
+  place?: Pin;
+}) {
+  const pin = place ?? DEFAULT_PIN;
   const [isMac, setIsMac] = useState(true);
   const isModifierPressed = useModifierKey(); // for opacity of button
+  const [copied, setCopied] = useState(false);
+
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => setMobile(isMobile), []);
+
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText("james.siyuan.li@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1200);
+  };
 
   useEffect(() => {
     const isMac =
@@ -54,7 +113,7 @@ export default function Home({ recent }: { recent?: Track }) {
                     <span className="pl-1 font-light">李思远</span>
                   </h1>
                   <div className="h-full absolute lg:top-0 right-0 flex items-center gap-1">
-                    {!isMobile && (
+                    {!mobile && (
                       <button
                         onClick={openCommandPalette}
                         className="px-4 p-2 hidden sm:flex cursor-pointer items-center gap-1 text-xs bg-darkBeige2 text-midBeige1 rounded-lg hover:bg-darkBeige1 hover:text-lightBeige transition delay-200 duration-200 ease-in-out"
@@ -96,6 +155,34 @@ export default function Home({ recent }: { recent?: Track }) {
                       </span>
                     </span>
                     <div className="flex flex-col gap-10 z-10 w-full relative">
+                      <a
+                        href="https://mastra.ai/research"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block w-full overflow-hidden rounded-xl border border-transparent hover:border-darkBeige3/10 bg-midBeige1/60 backdrop-blur-sm transition-all duration-500 cursor-pointer -mt-5 lg:mt-0"
+                      >
+                        <div className="relative z-20 flex items-center gap-3 p-3">
+                          <Image
+                            src={mastraLogo}
+                            width={56}
+                            height={56}
+                            alt="mastra-logo"
+                            className="w-14 h-14 rounded-lg ring-1 ring-darkBeige3/20"
+                          />
+                          <div>
+                            <p className="font-semibold text-darkBeige3 lg:text-base md:text-lg text-base">
+                              mastra
+                            </p>
+                            <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
+                              research engineer, harness
+                            </p>
+                          </div>
+                        </div>
+                        <div className="absolute inset-0 opacity-0 transition-opacity duration-900 ease-in-out group-hover:opacity-100">
+                          <div className="absolute inset-0 bg-linear-to-r from-midBeige1 via-midBeige1/80 to-transparent z-10" />
+                        </div>
+                      </a>
+
                       <a
                         href="https://www.getaleph.com/platform/ai/mcp"
                         target="_blank"
@@ -143,33 +230,6 @@ export default function Home({ recent }: { recent?: Track }) {
                             </p>
                             <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
                               software engineer, agents
-                            </p>
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 opacity-0 transition-opacity duration-900 ease-in-out group-hover:opacity-100">
-                          <div className="absolute inset-0 bg-linear-to-r from-midBeige1 via-midBeige1/80 to-transparent z-10" />
-                        </div>
-                      </a>
-
-                      <a
-                        href="https://www.weblakes.com/"
-                        target="_blank"
-                        className="group relative block w-full overflow-hidden rounded-xl border border-transparent hover:border-darkBeige3/10 bg-midBeige1/60 backdrop-blur-sm transition-all duration-500 cursor-pointer"
-                      >
-                        <div className="relative z-20 flex items-center gap-3 p-3">
-                          <Image
-                            src={lakesLogo}
-                            width={56}
-                            height={56}
-                            alt="lakes-logo"
-                            className="w-14 h-14 rounded-lg ring-1 ring-darkBeige3/20"
-                          />
-                          <div>
-                            <p className="font-semibold text-darkBeige3 lg:text-base md:text-lg text-base">
-                              lakes software
-                            </p>
-                            <p className="text-darkBeige1 lg:text-sm md:text-base text-sm">
-                              software engineer, tooling
                             </p>
                           </div>
                         </div>
@@ -238,97 +298,105 @@ export default function Home({ recent }: { recent?: Track }) {
                     paddingBottom: "clamp(1rem, 3vh, 2.5rem)",
                   }}
                 >
-                  <div className="description relative h-auto w-full lg:max-w-sm flex flex-col z-10 lg:text-sm md:text-lg text-sm">
+                  <div className="description relative h-auto w-full lg:max-w-sm pb-5 lg:pb-0 flex flex-col z-10 lg:text-sm md:text-lg text-sm">
                     <span className="italic font-bold p-1 md:pb-1 pb-5">
                       software engineer.
                     </span>
 
-                    <h1
-                      className="h1descr break-normal pb-2 p-1"
+                    <div
+                      className="descr flex flex-col gap-10 md:gap-[clamp(0.75rem,3vh,1.75rem)] p-1"
                       style={{ marginTop: "clamp(0.25rem, 1vh, 0.5rem)" }}
                     >
-                      i was born and raised in waterloo. i'm product focused,
-                      enjoy backend work, and specialize in applied ai and mcp. in my free
-                      time i wander street view and play fútbol.
-                    </h1>
+                      <h1>
+                        i was born and raised in waterloo. i'm product focused,
+                        enjoy backend work, and specialize in applied ai and mcp. in my free
+                        time i wander street view and play fútbol.
+                      </h1>
 
-                    <h1 className="h1descr break-normal md:mt-0 mt-5 p-1">
-                      <div className="flex items-center md:pb-0 pb-3">recently:</div>
-                      <ul
-                        className="descr flex flex-col gap-10 md:gap-[clamp(0.75rem,3vh,1.75rem)]"
-                        style={{ marginTop: "clamp(0.75rem, 2vh, 1.75rem)" }}
-                      >
-                        <li className="flex items-baseline gap-x-1">
-                          <span className="shrink-0">-</span>
-                          <span className="flex items-center gap-x-1 gap-y-2 flex-wrap">
-                            mlh top 50, hack the north winner
+                      <div className="flex items-center flex-wrap gap-2 min-h-7.5 lg:min-h-[2.15em]">
+                        <span>open to ft/internship roles</span>
+                        <button
+                          type="button"
+                          onClick={copyEmail}
+                          aria-label="copy email"
+                          className="group relative flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <FiCopy className="w-3.5 h-3.5 shrink-0 transition group-hover:opacity-75" />
+                          <span className="transition group-hover:opacity-75">
+                            james.siyuan.li@gmail.com
                           </span>
-                        </li>
+                          <span
+                            aria-live="polite"
+                            className={`absolute left-full top-1/2 -translate-y-1/2 ml-2 md:left-1/2 md:top-auto md:bottom-full md:-translate-x-1/2 md:translate-y-0 md:ml-0 md:mb-1.5 px-2 py-0.5 rounded-md bg-darkBeige2 text-midBeige1 text-xs font-sans whitespace-nowrap pointer-events-none transition duration-200 ${
+                              copied ? "opacity-100" : "opacity-0"
+                            }`}
+                          >
+                            copied
+                          </span>
+                        </button>
+                      </div>
 
-                        <li className="flex items-baseline gap-x-1">
-                          <span className="shrink-0">-</span>
-                          <span className="flex items-center gap-x-1 gap-y-2 flex-wrap">
-                            first engineering intern at
+                      <div className="flex items-center flex-wrap gap-2 min-h-7.5 lg:min-h-[2.15em]">
+                        <span>i last listened to</span>
+                        <a
+                          href={recent?.external_urls?.spotify || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 hover:opacity-75 transition cursor-pointer"
+                        >
+                          <div className="size-7.5 lg:size-[2.15em] relative shrink-0">
+                            {recent?.album?.images?.[0] ? (
+                              <Image
+                                src={recent.album.images[0].url}
+                                alt={recent.name}
+                                fill
+                                sizes="30px"
+                                className="rounded object-cover"
+                              />
+                            ) : (
+                              <div className="size-7.5 lg:size-[2.15em] bg-lightBeige rounded flex items-center justify-center">
+                                <FaSpotify className="text-midBeige2" />
+                              </div>
+                            )}
+                          </div>
+                          <span className="truncate max-w-40">
+                            {recent?.name?.toLowerCase()}
+                          </span>
+                        </a>
+                      </div>
+
+                      <div className="flex items-center flex-wrap gap-2 min-h-7.5 lg:min-h-[2.15em]">
+                        <span>place of the day</span>
+                        <a
+                          href={pin.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 hover:opacity-75 transition cursor-pointer"
+                        >
+                          <div className="size-7.5 lg:size-[2.15em] relative shrink-0">
                             <Image
-                              src={aleph}
-                              width={20}
-                              height={20}
-                              alt="aleph-logo"
+                              src={pin.image}
+                              alt=""
+                              fill
+                              sizes="64px"
+                              quality={85}
+                              className="rounded object-cover"
                             />
-                              aleph
-                          </span>
-                        </li>
-
-                        <li className="flex items-baseline gap-x-1">
-                          <span className="shrink-0">-</span>
-                          <span className="flex items-center gap-x-1 gap-y-2 flex-wrap">
-                            built rl eval infrastructure at
-                            <Image
-                              src={mercor}
-                              width={20}
-                              height={20}
-                              alt="mercor-logo"
-                            />
-                            mercor
-                          </span>
-                        </li>
-                      </ul>
-                    </h1>
+                          </div>
+                          <span>{formatCoord(pin)}</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 {/* empty section, for now */}
                 <div className="relative lg:col-span-1 col-span-6 row-span-4 w-auto lg:h-auto px-5 m-1 mb-1 rounded-lg bg-darkBeige1 text-midBeige1 border-2 border-transparent hidden md:block"></div>
 
-                {/* last listened to section */}
+                {/* age section */}
                 <div className="lg:col-span-2 col-span-6 row-span-3 w-auto lg:h-auto lg:py-2 md:py-7 py-4 px-5 m-1 rounded-lg bg-midBeige2 bottom-section">
-                  <div className="lastlisten flex items-center justify-center flex-wrap gap-2 text-sm w-full">
-                    <span>i last listened to</span>
-                    <a
-                      href={recent?.external_urls?.spotify || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 z-10 px-2 py-1 rounded-lg shadow-sm ring-1 ring-midBeige3 hover:shadow-lg transition opacity-90 backdrop-blur-lg"
-                    >
-                      <div className="w-7 h-7 relative shrink-0">
-                        {recent?.album?.images?.[0] ? (
-                          <Image
-                            src={recent.album.images[0].url}
-                            alt={recent.name}
-                            fill
-                            sizes="28px"
-                            className="rounded object-cover"
-                          />
-                        ) : (
-                          <div className="w-7 h-7 bg-lightBeige rounded flex items-center justify-center">
-                            <FaSpotify className="text-midBeige2" />
-                          </div>
-                        )}
-                      </div>
-                      <span className="text-xs font-medium truncate max-w-40">
-                        {recent?.name?.toLowerCase()}
-                      </span>
-                    </a>
+                  <div className="flex items-center justify-center w-full min-h-9">
+                    <Age />
                   </div>
                 </div>
               </div>

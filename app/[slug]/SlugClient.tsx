@@ -16,7 +16,6 @@ import Trivialguessr from "./mdx/trivialguessr.mdx";
 // notes
 import Creative from "./mdx/creative.mdx";
 import Linear from "./mdx/linear.mdx";
-import Vercel from "./mdx/vercel.mdx";
 import Doordash from "./mdx/doordash.mdx";
 import Fal from "./mdx/fal.mdx";
 import Natural from "./mdx/natural.mdx";
@@ -28,14 +27,12 @@ import Players from "./mdx/players.mdx";
 import Works from "./mdx/works.mdx";
 import Places from "./mdx/places.mdx";
 import Sf from "./mdx/sf.mdx";
-import UWReflection from "./mdx/uw-reflection.mdx";
 import Tools from "./mdx/tools.mdx";
 
 // keyed by Slug: a slug in meta.ts that is missing here is a build error.
 const MDX_MAP: Record<Slug, React.ComponentType> = {
   creative: Creative,
   linear: Linear,
-  vercel: Vercel,
   doordash: Doordash,
   fal: Fal,
   natural: Natural,
@@ -47,7 +44,6 @@ const MDX_MAP: Record<Slug, React.ComponentType> = {
   works: Works,
   places: Places,
   sf: Sf,
-  uwreflection: UWReflection,
   tools: Tools,
   arcki: Arcki,
   flowboard: Flowboard,

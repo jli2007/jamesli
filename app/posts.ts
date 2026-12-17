@@ -15,9 +15,4 @@ export const posts: Post[] = [
     title: "great works",
     date: "-",
   },
-    {
-    slug: "freedom",
-    title: "a tribute to freedom",
-    date: "mar 2026",
-  },
 ];

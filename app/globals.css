@@ -176,8 +176,4 @@ body {
   .descr {
     gap: clamp(10px, 2.5vh, 40px);
   }
-
-  .h1descr {
-    margin-top: clamp(5px, 2vh, 20px);
-  }
 }

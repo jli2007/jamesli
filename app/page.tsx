@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Home from "./home";
+import Home, { Pin } from "./home";
 import { Track } from "./types/types";
 
 export const metadata: Metadata = {
@@ -63,13 +63,43 @@ async function getRecentlyPlayed(): Promise<Track | undefined> {
   }
 }
 
+async function getPlaceOfTheDay(): Promise<Pin | undefined> {
+  try {
+    const res = await fetch("https://places.jame.li/api/pins/today?image=1", {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      console.error("place of the day failed:", res.status);
+      return undefined;
+    }
+    const pin: Pin = await res.json();
+    // image host must match remotePatterns in next.config.ts
+    const ok =
+      Number.isFinite(pin.lat) &&
+      Number.isFinite(pin.lng) &&
+      typeof pin.url === "string" &&
+      pin.url.startsWith("https://") &&
+      typeof pin.image === "string" &&
+      pin.image.startsWith(
+        "https://pub-d4bc71d574564e3ab183dcd4c7c087fd.r2.dev/",
+      );
+    return ok ? pin : undefined;
+  } catch (err) {
+    console.error("getPlaceOfTheDay threw:", err);
+    return undefined;
+  }
+}
 
 export default async function Page() {
-  const recent = await getRecentlyPlayed();
+  const [recent, place] = await Promise.all([
+    getRecentlyPlayed(),
+    getPlaceOfTheDay(),
+  ]);
 
   return (
     <>
-      <Home recent={recent}/>
+      <Home recent={recent} place={place} />
     </>
   );
 }
