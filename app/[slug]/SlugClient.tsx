@@ -2,7 +2,6 @@
 import { useRef, useEffect, useState } from "react";
 import { MDXProvider } from "@mdx-js/react";
 import { redirect } from "next/navigation";
-import { isMobile } from "react-device-detect";
 import useModifierKey from "../components/ModifierKey";
 import type { Slug } from "./meta";
 import './codeblocks.css'
@@ -124,24 +123,23 @@ export default function SlugClient({ slug }: { slug: Slug }) {
         >
           ← back
         </button>
-        {!isMobile && (
-          <button
-            onClick={openCommandPalette}
-            className="px-4 py-2 flex cursor-pointer items-center gap-1 text-xs bg-neutral-800/60 text-neutral-300 rounded-lg hover:bg-neutral-800/80 hover:text-neutral-200 transition duration-300 ease-in-out"
+        {/* hidden with css, not isMobile, so server and phone html match */}
+        <button
+          onClick={openCommandPalette}
+          className="px-4 py-2 flex pointer-coarse:hidden cursor-pointer items-center gap-1 text-xs bg-neutral-800/60 text-neutral-300 rounded-lg hover:bg-neutral-800/80 hover:text-neutral-200 transition duration-300 ease-in-out"
+        >
+          <kbd
+            className={`px-1.5 py-1 text-neutral-300 ${
+              isModifierPressed ? "opacity-40" : "opacity-100"
+            }`}
           >
-            <kbd
-              className={`px-1.5 py-1 rounded bg-neutral-600/50 text-neutral-300 ${
-                isModifierPressed ? "opacity-40" : "opacity-100"
-              }`}
-            >
-              {isMac ? "⌘" : "ctrl"}
-            </kbd>
-            <span>+</span>
-            <kbd className="px-1.5 py-1 rounded bg-neutral-600/50 text-neutral-300">
-              k
-            </kbd>
-          </button>
-        )}
+            {isMac ? "⌘" : "ctrl"}
+          </kbd>
+          <span>+</span>
+          <kbd className="px-1.5 py-1 text-neutral-300">
+            k
+          </kbd>
+        </button>
       </div>
       <div className="w-full flex items-center justify-center px-6 pb-6">
         <article

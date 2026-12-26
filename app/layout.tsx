@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Sidebar from "./components/Sidebar";
 import CommandPalette from "./components/Cmd";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "./components/Analytics";
 import "prismjs/themes/prism-twilight.css";
 import "prismjs/plugins/line-numbers/prism-line-numbers.css";
 import "prismjs";

@@ -105,7 +105,7 @@ export default function CommandPalette() {
     if (!open) return;
 
     const handleKeyDown = (e: any) => {
-      if (!e.shiftKey) return;
+      if (!e.shiftKey || !/^(Digit|Numpad)[0-3]$/.test(e.code)) return;
 
       e.preventDefault();
 
@@ -147,18 +147,19 @@ export default function CommandPalette() {
     command();
   };
 
-  const Shortcut: React.FC<{ children: any }> = ({ children }) => (
+  // called as a function, not a component, so it doesn't remount every render and kill the opacity transition
+  const shortcut = (key: string) => (
     <div className={`flex text-xs items-center gap-1 ml-auto ${isHome ? "text-midBeige3" : "text-neutral-500"}`}>
       <kbd
         className={`px-1.5 py-0.5 rounded ${
           isHome ? "bg-stone-800 text-midBeige2/90" : "bg-neutral-800 text-neutral-300"
-        } ${isShiftKeyPressed ? "opacity-60" : "opacity-100"}`}
+        } transition-opacity duration-500 ease-out ${isShiftKeyPressed ? "opacity-60" : "opacity-100"}`}
       >
         shift
       </kbd>
       <span>+</span>
       <kbd className={`px-1.5 py-0.5 rounded ${isHome ? "bg-stone-800 text-midBeige2/90" : "bg-neutral-800 text-neutral-300"}`}>
-        {children}
+        {key}
       </kbd>
     </div>
   );
@@ -168,7 +169,7 @@ export default function CommandPalette() {
       {showDialog && (
         <Dialog.Portal>
           <Dialog.Overlay className={`fixed inset-0 animate-fade-in z-40 ${
-              isHome ? "bg-black/80" : "bg-black/60 backdrop-blur-sm"
+              isHome ? "bg-black/80 backdrop-blur-xs" : "bg-black/70 backdrop-blur-sm"
             }`} />
           <Dialog.Content
             aria-describedby={undefined}
@@ -239,7 +240,7 @@ export default function CommandPalette() {
                   >
                     <IoHomeOutline className="h-4 w-4" />
                     <span className="flex-1">home</span>
-                    <Shortcut>0</Shortcut>
+                    {shortcut("0")}
                   </Command.Item>
 
                   <Command.Item
@@ -256,7 +257,7 @@ export default function CommandPalette() {
                   >
                     <PiLinkedinLogo className="h-4 w-4" />
                     <span className="flex-1">linkedin</span>
-                    <Shortcut>1</Shortcut>
+                    {shortcut("1")}
                   </Command.Item>
                   <Command.Item
                     value="github git profile james"
@@ -269,7 +270,7 @@ export default function CommandPalette() {
                   >
                     <FiGithub className="h-4 w-4" />
                     <span className="flex-1">github</span>
-                    <Shortcut>2</Shortcut>
+                    {shortcut("2")}
                   </Command.Item>
                   <Command.Item
                     value="x twitter profile socials james"
@@ -282,7 +283,37 @@ export default function CommandPalette() {
                   >
                     <FaXTwitter className="h-4 w-4" />
                     <span className="flex-1">x</span>
-                    <Shortcut>3</Shortcut>
+                    {shortcut("3")}
+                  </Command.Item>
+                  <Command.Item
+                    value="mlh top 50"
+                    keywords={["links", "major league hacking", "hackathon", "2026"]}
+                    onSelect={() =>
+                      openLink(() =>
+                        window.open(
+                          "https://top.mlh.com/2026/profiles/james-li",
+                          "_blank"
+                        )
+                      )
+                    }
+                    className={itemClass}
+                  >
+                    <div
+                      className="h-4 w-4 translate-y-px"
+                      style={{
+                        backgroundColor: 'currentColor',
+                        maskImage: 'url(/mlh.png)',
+                        maskSize: 'contain',
+                        maskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                        WebkitMaskImage: 'url(/mlh.png)',
+                        WebkitMaskSize: 'contain',
+                        WebkitMaskRepeat: 'no-repeat',
+                        WebkitMaskPosition: 'center',
+                      }}
+                    />
+                    <span className="shrink-0">mlh top 50</span>
+                    <span className="flex-1 min-w-0 truncate text-right opacity-60">2026</span>
                   </Command.Item>
                 </Command.Group>
 
